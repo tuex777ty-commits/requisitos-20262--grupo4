@@ -1,0 +1,63 @@
+@startuml
+left to right direction
+skinparam packageStyle rectangle
+
+actor Estudante
+actor Administrador
+actor Coordenador
+actor "Serviço de e-mail" as Email
+
+rectangle "ENADE+" {
+  usecase "Cadastrar-se e\nautenticar-se" as UC01
+  usecase "Filtrar questões" as UC02a
+  usecase "Responder questão" as UC02b
+  usecase "Consultar gabarito\ncomentado" as UC02c
+  usecase "Favoritar questão" as UC02d
+  usecase "Realizar simulado\ncronometrado" as UC03
+  usecase "Consultar desempenho\nindividual" as UC04
+  usecase "Gerenciar questões" as UC05
+  usecase "Participar do fórum" as UC06
+  usecase "Moderar conteúdo" as UC07
+  usecase "Consultar relatório\nagregado do curso" as UC08
+  usecase "Redefinir senha" as UC09
+  usecase "Receber notificações" as UC10
+}
+
+Estudante -- UC01
+Estudante -- UC02a
+Estudante -- UC02b
+Estudante -- UC02d
+Estudante -- UC03
+Estudante -- UC04
+Estudante -- UC06
+Estudante -- UC09
+Estudante -- UC10
+
+Administrador -- UC01
+Administrador -- UC05
+Administrador -- UC07
+Coordenador -- UC01
+Coordenador -- UC08
+Email -- UC09
+Email -- UC10
+
+UC02b ..> UC02c : <<include>>\napós o envio
+note left of UC02a
+  UC02 no SRS reúne os
+  subcasos UC02a–UC02d.
+end note
+note right of UC06
+  O conteúdo enviado fica
+  pendente até moderação
+  (RN06).
+end note
+note bottom of UC08
+  A consulta apresenta somente
+  dados agregados (RN05).
+end note
+note bottom of UC07
+  Perfil de moderação e
+  provisionamento são TBD.
+end note
+
+@enduml

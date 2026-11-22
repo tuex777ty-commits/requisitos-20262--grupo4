@@ -1,0 +1,30 @@
+@startuml
+title ENADE+ — Implantação conceitual (ambiente TBD)
+
+node "Dispositivo do usuário" {
+  artifact "Navegador web\n(PWA responsiva)" as Browser
+}
+
+node "Hospedagem web\n(a definir)" as Hosting {
+  artifact "Cliente ENADE+" as Frontend
+}
+
+node "Ambiente de aplicação\n(a definir)" as AppHost {
+  artifact "Serviços ENADE+" as Backend
+}
+
+database "Banco de dados\n(a definir)" as Database
+cloud "Serviço de e-mail / push\n(a definir)" as Messaging
+cloud "Fonte oficial de questões\n(consulta e uso a confirmar)" as INEP
+
+Browser --> Frontend : HTTPS (RNF04)
+Frontend --> Backend : interface de serviço TBD
+Backend --> Database : persistência TBD
+Backend --> Messaging : envio TBD
+Backend ..> INEP : curadoria / integração TBD
+
+note bottom
+  Este é um cenário lógico, não um desenho de infraestrutura implantada.
+  O P1 cita tecnologias candidatas, mas nenhuma foi escolhida ou validada.
+end note
+@enduml

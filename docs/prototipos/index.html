@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#153a6b">
+  <meta name="description" content="Protótipo navegável demonstrativo do sistema ENADE+.">
+  <title>ENADE+ | Protótipo P2</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Navegação principal">
+      <a class="brand" href="#inicio" data-screen="dashboard" aria-label="ENADE+ início">
+        <span class="brand-mark" aria-hidden="true">E+</span>
+        <span><strong>ENADE+</strong><small>Preparação com propósito</small></span>
+      </a>
+      <p class="nav-caption">AMBIENTE DE ESTUDO</p>
+      <nav class="main-nav">
+        <button class="nav-link active" type="button" data-screen="dashboard"><span aria-hidden="true">⌂</span> Visão geral</button>
+        <button class="nav-link" type="button" data-screen="questions"><span aria-hidden="true">▤</span> Questões</button>
+        <button class="nav-link" type="button" data-screen="simulator"><span aria-hidden="true">◷</span> Simulado</button>
+        <button class="nav-link" type="button" data-screen="forum"><span aria-hidden="true">◎</span> Fórum</button>
+        <button class="nav-link" type="button" data-screen="notifications"><span aria-hidden="true">♧</span> Notificações</button>
+      </nav>
+      <p class="nav-caption">GESTÃO E ACOMPANHAMENTO</p>
+      <nav class="main-nav">
+        <button class="nav-link" type="button" data-screen="moderation"><span aria-hidden="true">◉</span> Moderação</button>
+        <button class="nav-link" type="button" data-screen="admin"><span aria-hidden="true">▧</span> Questões — gestão</button>
+        <button class="nav-link" type="button" data-screen="report"><span aria-hidden="true">▥</span> Relatório do curso</button>
+      </nav>
+      <div class="sidebar-note">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span><strong>Protótipo local</strong><small>Sem conta ou servidor</small></span>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">SISTEMA DE APOIO AO ENADE</p>
+          <h1 id="page-title">Visão geral</h1>
+        </div>
+        <div class="topbar-actions">
+          <span class="demo-badge"><span aria-hidden="true">●</span> Dados fictícios</span>
+          <label class="profile-select">Visualizar como
+            <select id="profile-select" aria-label="Selecionar perfil demonstrativo">
+              <option value="student">Estudante</option>
+              <option value="admin">Administrador</option>
+              <option value="coordinator">Coordenação</option>
+            </select>
+          </label>
+          <button class="avatar-button" type="button" data-screen="access" aria-label="Abrir tela de acesso">E</button>
+        </div>
+      </header>
+
+      <div class="prototype-notice" role="note">
+        Demonstração acadêmica: dados e questões ilustrativos. Não informe dados pessoais; nada é enviado a um servidor.
+      </div>
+
+      <section class="screen" id="screen-dashboard" data-title="Visão geral">
+        <div class="welcome-row">
+          <div>
+            <p class="eyebrow">ROTINA DE ESTUDOS</p>
+            <h2>Olá, estudante <span aria-hidden="true">✦</span></h2>
+            <p class="muted">Um passo de cada vez. Continue de onde você parou.</p>
+          </div>
+          <button class="button button-primary" type="button" data-screen="simulator">Começar um simulado <span aria-hidden="true">→</span></button>
+        </div>
+
+        <div class="metric-grid">
+          <article class="metric-card"><span class="metric-icon blue" aria-hidden="true">✓</span><p>Precisão geral</p><strong id="dashboard-accuracy">72%</strong><small>nas atividades demonstrativas</small></article>
+          <article class="metric-card"><span class="metric-icon green" aria-hidden="true">▤</span><p>Questões respondidas</p><strong id="dashboard-answered">48</strong><small>neste protótipo</small></article>
+          <article class="metric-card"><span class="metric-icon orange" aria-hidden="true">◷</span><p>Simulados concluídos</p><strong id="dashboard-exams">3</strong><small>tentativas demonstrativas</small></article>
+        </div>
+
+        <div class="content-grid">
+          <article class="panel">
+            <div class="panel-heading"><div><p class="eyebrow">ACOMPANHAMENTO</p><h3>Desempenho por área</h3></div><span class="subtle-tag">Exemplo fictício</span></div>
+            <div class="bar-list" aria-label="Percentual de acertos por área">
+              <div class="bar-item"><div><span>Formação geral</span><strong>78%</strong></div><progress value="78" max="100" aria-label="Formação geral: 78 por cento">78%</progress></div>
+              <div class="bar-item"><div><span>Conhecimento específico</span><strong>65%</strong></div><progress value="65" max="100" aria-label="Conhecimento específico: 65 por cento">65%</progress></div>
+              <div class="bar-item"><div><span>Leitura e interpretação</span><strong>72%</strong></div><progress value="72" max="100" aria-label="Leitura e interpretação: 72 por cento">72%</progress></div>
+            </div>
+            <div class="evolution-block">
+              <div class="evolution-heading"><strong>Evolução ao longo do tempo</strong><span>Exemplo fictício</span></div>
+              <div class="evolution-list">
+                <div class="bar-item"><div><span>Simulado 1 · set.</span><strong>61%</strong></div><progress value="61" max="100" aria-label="Simulado 1, setembro: 61 por cento">61%</progress></div>
+                <div class="bar-item"><div><span>Simulado 2 · out.</span><strong>66%</strong></div><progress value="66" max="100" aria-label="Simulado 2, outubro: 66 por cento">66%</progress></div>
+                <div class="bar-item"><div><span>Simulado 3 · nov.</span><strong>72%</strong></div><progress value="72" max="100" aria-label="Simulado 3, novembro: 72 por cento">72%</progress></div>
+              </div>
+            </div>
+            <button class="text-button" type="button" data-screen="questions">Explorar questões <span aria-hidden="true">→</span></button>
+          </article>
+          <article class="panel next-step">
+            <div class="panel-heading"><div><p class="eyebrow">PRÓXIMO PASSO</p><h3>Uma questão para você</h3></div><span class="sparkle" aria-hidden="true">✦</span></div>
+            <p class="muted">Pratique uma questão de formação geral e confira o comentário depois de responder.</p>
+            <button class="button button-secondary" type="button" data-open-question="sample-1">Ver questão sugerida</button>
+          </article>
+        </div>
+
+        <article class="panel activity-panel">
+          <div class="panel-heading"><div><p class="eyebrow">RECENTES</p><h3>Suas atividades</h3></div><button class="text-button" type="button" data-screen="simulator">Ver simulados</button></div>
+          <div id="activity-history">
+            <div class="activity-row"><span class="activity-icon">✓</span><span><strong>Formação geral — prática</strong><small>Atividade demonstrativa · 8 questões respondidas</small></span><strong class="activity-score">75%</strong></div>
+            <div class="activity-row"><span class="activity-icon violet">◷</span><span><strong>Simulado de exemplo</strong><small>Tentativa demonstrativa · 14 nov 2026</small></span><strong class="activity-score">69%</strong></div>
+          </div>
+        </article>
+      </section>
+
+      <section class="screen" id="screen-questions" data-title="Banco de questões" hidden>
+        <div class="section-intro"><div><p class="eyebrow">ESTUDE NO SEU RITMO</p><h2>Banco de questões</h2><p class="muted">Encontre um tema e pratique com comentários explicativos.</p></div><span class="subtle-tag"><span id="favorite-count">0</span> favoritas nesta sessão</span></div>
+        <form class="filter-panel" id="question-filter">
+          <label>Ano da prova<select id="filter-year"><option value="all">Todos os anos</option><option>2025</option><option>2024</option><option>2023</option></select></label>
+          <label>Curso/área<select id="filter-course"><option value="all">Todas as áreas</option><option>Formação Geral</option><option>Engenharia de Software</option></select></label>
+          <label>Componente<select id="filter-component"><option value="all">Todos</option><option>Formação geral</option><option>Conhecimento específico</option></select></label>
+          <button class="button button-primary" type="submit">Aplicar filtros</button>
+        </form>
+        <div class="panel-heading list-heading"><h3>Questões disponíveis</h3><span class="muted" id="question-count">1 questão de exemplo</span></div>
+        <div class="filter-actions"><button class="button button-quiet" id="favorites-only" type="button" aria-pressed="false">☆ Mostrar favoritas</button></div>
+        <div class="question-list" id="question-list">
+          <p class="empty-state" id="questions-empty" hidden>Nenhuma questão corresponde aos filtros selecionados.</p>
+        </div>
+      </section>
+
+      <section class="screen" id="screen-question-detail" data-title="Responder questão" hidden>
+        <button class="back-button" type="button" data-screen="questions"><span aria-hidden="true">←</span> Voltar às questões</button>
+        <article class="panel question-detail">
+          <div class="question-card-top"><span class="subtle-tag" id="detail-component">Formação geral</span><span class="muted">Questão ilustrativa · não oficial</span></div>
+          <h2 id="detail-prompt"></h2>
+          <p class="muted" id="detail-description">Selecione uma alternativa.</p>
+          <form id="answer-form">
+            <fieldset class="answer-options" id="detail-options">
+              <legend>Escolha uma alternativa</legend>
+            </fieldset>
+            <div class="form-actions"><button class="button button-primary" type="submit">Enviar resposta</button><button class="button button-quiet" id="favorite-button" type="button" aria-pressed="false">☆ <span>Favoritar</span></button></div>
+            <p class="form-message" id="answer-message" role="status"></p>
+          </form>
+          <section class="feedback-panel" id="answer-feedback" aria-live="polite" hidden>
+            <p class="eyebrow">GABARITO COMENTADO</p><h3 id="answer-result"></h3>
+            <ul id="answer-explanations"></ul>
+          </section>
+        </article>
+      </section>
+
+      <section class="screen" id="screen-simulator" data-title="Simulado cronometrado" hidden>
+        <div class="section-intro"><div><p class="eyebrow">PRATIQUE EM CONDIÇÕES DE TEMPO</p><h2>Simulado de demonstração</h2><p class="muted">As questões abaixo são originais e fictícias; não reproduzem o exame oficial.</p></div></div>
+        <article class="panel simulator-panel" id="simulator-intro">
+          <div class="sim-intro-icon" aria-hidden="true">◷</div><h3>Preparado para começar?</h3>
+          <p class="muted">Este fluxo demonstra cronômetro, navegação e encerramento. Escolha uma duração de teste para a sessão local.</p>
+          <label class="duration-select" for="sim-duration">Duração demonstrativa<select id="sim-duration"><option value="60">1 minuto</option><option value="300">5 minutos</option><option value="900" selected>15 minutos</option></select></label>
+          <ul class="plain-list"><li>3 questões ilustrativas</li><li>O cronômetro começa junto com a tentativa</li><li>A tentativa não pode ser pausada</li></ul>
+          <button class="button button-primary" id="start-simulation" type="button">Iniciar simulado</button>
+        </article>
+        <article class="panel simulator-panel" id="simulator-work" hidden>
+          <div class="sim-status"><span class="subtle-tag">Tentativa em andamento</span><strong class="timer" id="sim-timer" aria-live="polite">15:00</strong></div>
+          <div class="progress-label"><span id="sim-counter">Questão 1 de 3</span><span id="sim-answered">0 respondidas</span></div>
+          <progress id="sim-progress" value="1" max="3" aria-label="Progresso do simulado">1</progress>
+          <div id="sim-question-slot"></div>
+          <div class="sim-controls"><button class="button button-quiet" id="sim-previous" type="button">← Anterior</button><button class="button button-secondary" id="sim-next" type="button">Próxima →</button><button class="button button-primary" id="sim-finish" type="button">Encerrar simulado</button></div>
+          <p class="form-message" id="sim-message" role="status"></p>
+        </article>
+        <article class="panel simulator-panel" id="simulator-result" hidden>
+          <span class="success-icon" aria-hidden="true">✓</span><p class="eyebrow">TENTATIVA ENCERRADA</p><h3>Resultado demonstrativo</h3>
+          <p class="result-score" id="sim-score"></p><p class="muted" id="sim-result-detail"></p>
+          <div class="form-actions centered-actions"><button class="button button-secondary" id="restart-simulation" type="button">Tentar novamente</button><button class="button button-primary" type="button" data-screen="dashboard">Voltar ao desempenho</button></div>
+        </article>
+      </section>
+
+      <section class="screen" id="screen-forum" data-title="Fórum por questão" hidden>
+        <div class="section-intro"><div><p class="eyebrow">APRENDIZADO COLABORATIVO</p><h2>Fórum da questão</h2><p class="muted">Conteúdos enviados aguardam moderação antes de serem publicados.</p></div></div>
+        <article class="panel forum-context"><span class="subtle-tag">Questão ilustrativa</span><h3>Como validar requisitos antes do desenvolvimento?</h3><p class="muted">Discussão de exemplo associada a uma questão do protótipo.</p></article>
+        <article class="panel">
+          <div class="panel-heading"><h3>Discussão publicada</h3><span class="subtle-tag">Conteúdo demonstrativo</span></div>
+          <div id="forum-published" class="discussion-list">
+            <div class="discussion"><span class="discussion-avatar">A</span><div><strong>Estudante de exemplo</strong><p>Uma revisão com as partes interessadas ajuda a confirmar se o requisito foi entendido da mesma forma.</p><small>Comentário fictício</small></div></div>
+          </div>
+        </article>
+        <article class="panel">
+          <h3>Compartilhe uma contribuição</h3>
+          <form id="forum-form"><label for="forum-kind">Tipo de contribuição</label><select id="forum-kind"><option value="comment">Novo comentário</option><option value="reply">Resposta à discussão</option></select><label for="forum-text">Seu comentário ou resposta</label><textarea id="forum-text" rows="4" maxlength="500" required placeholder="Escreva uma contribuição respeitosa..."></textarea><div class="form-actions"><button class="button button-primary" type="submit">Enviar para moderação</button></div><p id="forum-status" class="form-message" role="status"></p></form>
+        </article>
+      </section>
+
+      <section class="screen" id="screen-moderation" data-title="Moderação do fórum" hidden>
+        <div class="section-intro"><div><p class="eyebrow">CONTEÚDO PENDENTE</p><h2>Fila de moderação</h2><p class="muted">Apenas uma demonstração local. A ação não publica nada fora desta página.</p></div><span class="subtle-tag"><span id="pending-count">0</span> pendentes</span></div>
+        <div id="moderation-list" class="stack-list"></div>
+        <p id="moderation-empty" class="empty-state">Nenhum conteúdo pendente. Envie uma contribuição pelo Fórum para testar este fluxo.</p>
+      </section>
+
+      <section class="screen" id="screen-admin" data-title="Gestão de questões" hidden>
+        <div class="section-intro"><div><p class="eyebrow">ADMINISTRAÇÃO DO CONTEÚDO</p><h2>Banco de questões</h2><p class="muted">Cadastro e estado das questões são mantidos apenas na memória desta sessão.</p></div></div>
+        <article class="panel">
+          <h3 id="admin-form-title">Cadastrar questão de exemplo</h3>
+          <form id="admin-question-form" class="admin-form">
+            <label for="admin-question-title">Enunciado</label><textarea id="admin-question-title" rows="3" required maxlength="250" placeholder="Escreva um enunciado fictício"></textarea>
+            <label for="admin-question-options">Alternativas (uma por linha)</label><textarea id="admin-question-options" rows="4" required placeholder="Alternativa A&#10;Alternativa B&#10;Alternativa C"></textarea>
+            <label for="admin-question-answer">Gabarito (A, B, C ou D)</label><select id="admin-question-answer"><option value="B">B</option><option value="A">A</option><option value="C">C</option><option value="D">D</option></select>
+            <label for="admin-question-comment">Comentários por alternativa (um por linha, na mesma ordem)</label><textarea id="admin-question-comment" rows="4" required placeholder="Explique a alternativa A&#10;Explique a alternativa B&#10;Explique a alternativa C"></textarea>
+            <div class="form-actions"><button class="button button-primary" id="admin-save" type="submit">Adicionar à lista local</button><button class="button button-quiet" id="admin-cancel" type="button" hidden>Cancelar edição</button></div><p id="admin-status" class="form-message" role="status"></p>
+          </form>
+        </article>
+        <article class="panel"><div class="panel-heading"><h3>Questões administradas</h3><span class="subtle-tag">Dados fictícios</span></div><div id="admin-question-list" class="stack-list"></div></article>
+      </section>
+
+      <section class="screen" id="screen-report" data-title="Relatório agregado" hidden>
+        <div class="section-intro"><div><p class="eyebrow">VISÃO DA COORDENAÇÃO</p><h2>Desempenho agregado do curso</h2><p class="muted">Exemplo sem identificação de estudantes. Dados fictícios e não representativos.</p></div><span class="subtle-tag">Curso demonstrativo</span></div>
+        <div class="metric-grid">
+          <article class="metric-card"><span class="metric-icon blue" aria-hidden="true">◎</span><p>Participantes no exemplo</p><strong>126</strong><small>valor fictício agregado</small></article>
+          <article class="metric-card"><span class="metric-icon green" aria-hidden="true">✓</span><p>Precisão média demonstrativa</p><strong>68%</strong><small>não representa turma real</small></article>
+          <article class="metric-card"><span class="metric-icon orange" aria-hidden="true">▤</span><p>Áreas acompanhadas</p><strong>3</strong><small>agrupamentos de exemplo</small></article>
+        </div>
+        <article class="panel"><div class="panel-heading"><div><p class="eyebrow">RESULTADOS AGRUPADOS</p><h3>Acertos por área</h3></div><span class="subtle-tag">Sem dados individuais</span></div><div class="bar-list"><div class="bar-item"><div><span>Formação geral</span><strong>73%</strong></div><progress value="73" max="100" aria-label="Formação geral: 73 por cento">73%</progress></div><div class="bar-item"><div><span>Conhecimento específico</span><strong>64%</strong></div><progress value="64" max="100" aria-label="Conhecimento específico: 64 por cento">64%</progress></div><div class="bar-item"><div><span>Leitura e interpretação</span><strong>68%</strong></div><progress value="68" max="100" aria-label="Leitura e interpretação: 68 por cento">68%</progress></div></div></article>
+        <p class="privacy-note"><strong>Privacidade:</strong> esta tela não apresenta nomes, e-mails, respostas individuais ou identificadores. Os números são fictícios e servem somente para demonstrar agrupamento.</p>
+      </section>
+
+      <section class="screen" id="screen-notifications" data-title="Notificações" hidden>
+        <div class="section-intro"><div><p class="eyebrow">LEMBRETES E ATUALIZAÇÕES</p><h2>Notificações</h2><p class="muted">Nenhum e-mail ou push real é enviado neste protótipo.</p></div></div>
+        <article class="panel">
+          <h3>Exemplo de aviso</h3>
+          <div class="notification-item"><span class="notification-icon" aria-hidden="true">✉</span><div><strong>Novas questões disponíveis</strong><p class="muted">Uma atualização demonstrativa foi adicionada ao banco de questões.</p><small>Exemplo local · não enviado</small></div><span class="subtle-tag">Simulado</span></div>
+          <form id="notification-form" class="notification-settings"><h3>Preferência demonstrativa</h3><label class="check-row"><input type="checkbox" id="notification-email"> Mostrar lembretes por e-mail no protótipo</label><label class="check-row"><input type="checkbox" id="notification-push"> Mostrar avisos push no protótipo</label><button class="button button-primary" type="submit">Salvar preferência local</button><p class="form-message" id="notification-status" role="status"></p></form>
+        </article>
+      </section>
+
+      <section class="screen" id="screen-access" data-title="Acesso à plataforma" hidden>
+        <div class="section-intro"><div><p class="eyebrow">ACESSO DEMONSTRATIVO</p><h2>Conta ENADE+</h2><p class="muted">Os formulários abaixo não validam credenciais nem enviam mensagens.</p></div></div>
+        <article class="panel access-panel">
+          <div class="access-tabs" role="group" aria-label="Ação de acesso">
+            <button type="button" class="access-tab active" data-access-mode="login">Entrar</button>
+            <button type="button" class="access-tab" data-access-mode="register">Criar conta</button>
+            <button type="button" class="access-tab" data-access-mode="reset">Redefinir senha</button>
+          </div>
+          <h3 id="access-title">Bem-vindo de volta</h3>
+          <p class="muted" id="access-description">Entre para acessar sua área de estudo.</p>
+          <form id="access-form">
+            <label id="access-name-label" for="access-name" hidden>Nome</label><input id="access-name" name="name" autocomplete="name" placeholder="Seu nome" hidden>
+            <label for="access-email">E-mail</label><input id="access-email" name="email" type="email" autocomplete="email" placeholder="voce@instituicao.edu.br" required>
+            <label id="access-password-label" for="access-password">Senha</label><input id="access-password" name="password" type="password" autocomplete="current-password" placeholder="Senha demonstrativa">
+            <button class="button button-primary" id="access-submit" type="submit">Entrar (demonstração)</button>
+            <p class="form-message" id="access-status" role="status"></p>
+          </form>
+          <p class="access-disclaimer">Não use credenciais reais. Nenhum dado é salvo ou transmitido.</p>
+        </article>
+      </section>
+
+      <footer class="page-footer">ENADE+ · Protótipo navegável da P2 · <a href="../../README.md">Documentação do projeto</a></footer>
+    </main>
+  </div>
+</body>
+</html>

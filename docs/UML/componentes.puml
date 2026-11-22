@@ -1,0 +1,52 @@
+@startuml
+skinparam componentStyle rectangle
+
+title ENADE+ — Componentes lógicos propostos (não implementados)
+
+package "Cliente web responsivo / PWA" {
+  [Autenticação e acesso] as CAuth
+  [Questões e favoritos] as CQuestions
+  [Simulados e respostas] as CExam
+  [Desempenho e relatórios] as CReports
+  [Fórum e moderação] as CForum
+  [Administração de questões] as CAdmin
+  [Notificações e preferências] as CNotifications
+}
+
+package "Serviços de aplicação (tecnologia TBD)" {
+  [Serviço de identidade e autorização] as SAuth
+  [Serviço de questões] as SQuestions
+  [Serviço de simulados e resultados] as SExam
+  [Serviço de desempenho agregado] as SReports
+  [Serviço de fórum e moderação] as SForum
+  [Serviço de notificações] as SNotify
+}
+
+database "Persistência a definir" as DB
+cloud "Provedor de e-mail / push a definir" as NotifyProvider
+cloud "Fonte oficial de questões\n(consulta e uso a confirmar)" as Source
+
+CAuth --> SAuth
+CQuestions --> SQuestions
+CExam --> SExam
+CReports --> SReports
+CForum --> SForum
+CAdmin --> SQuestions
+CAdmin --> SForum
+CNotifications --> SNotify
+
+SAuth --> DB
+SQuestions --> DB
+SExam --> DB
+SReports --> DB
+SForum --> DB
+SNotify --> DB
+SNotify --> NotifyProvider
+SQuestions ..> Source : curadoria / integração TBD
+
+note bottom of DB
+  Diagrama conceitual derivado do P1.
+  Nenhum destes componentes ou serviços
+  está implementado no repositório.
+end note
+@enduml

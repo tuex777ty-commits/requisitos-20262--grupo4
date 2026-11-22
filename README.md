@@ -5,6 +5,18 @@ Trabalho P1 · Sprint 1 · M1
 
 Elicitação de requisitos, definição de escopo e modelagem UML inicial para sistema web/mobile de apoio à preparação para o ENADE.
 
+## Materiais da P2
+
+O conteúdo original do P1 foi preservado. Os artefatos atuais da P2 estão organizados em [`docs/`](./docs/):
+
+- [SRS — Especificação de Requisitos de Software](./docs/SRS/SRS.md), com requisitos, justificativas, critérios de aceitação e casos de uso.
+- [Diagramas PlantUML](./docs/UML/): [casos de uso](./docs/UML/casos-de-uso.puml), [componentes](./docs/UML/componentes.puml) e [implantação conceitual](./docs/UML/implantacao.puml).
+- [Matriz de rastreabilidade](./docs/matriz-rastreabilidade.md), relacionando requisitos, casos de uso, diagramas e telas.
+- [Wireframes de baixa fidelidade](./docs/prototipos/wireframes.md) e [protótipo navegável](./docs/prototipos/README.md); abra [`index.html`](./docs/prototipos/index.html) em um navegador moderno.
+- [Capturas do protótipo](./docs/prototipos/prints/README.md): espaço reservado; nenhuma imagem foi fabricada.
+
+O protótipo é exclusivamente demonstrativo: não possui backend, não envia dados e utiliza conteúdo fictício. As tecnologias do P1 continuam sendo sugestões, não decisões de implementação. Os pontos ainda sem confirmação estão registrados no SRS.
+
 Disciplina: Requisitos e Modelagem de Sistemas Prof. Bezerra — UNIFOR 02 nov 2026 Sprint 1 (20/10 – 02/11/2026)
 
 ## Índice
@@ -204,7 +216,7 @@ Priorização baseada em valor de negócio × complexidade de implementação (m
 
 Representa as interações entre os atores e as funcionalidades do sistema ENADE+.
 
-UML · Casos de Uso — Mermaid
+**P1 — versão preliminar:** o bloco Mermaid abaixo foi preservado como registro do trabalho anterior. Para a referência da P2, consulte o [diagrama PlantUML de casos de uso](./docs/UML/casos-de-uso.puml), alinhado ao SRS.
 
 ```
 flowchart LR
@@ -275,7 +287,7 @@ flowchart LR
 
 Descreve os componentes de software do sistema e suas dependências.
 
-UML · Componentes — Mermaid
+**P1 — proposta conceitual:** o bloco Mermaid abaixo foi preservado. A referência conceitual da P2 está em [componentes.puml](./docs/UML/componentes.puml); tecnologias e integração com o Inep continuam pendentes de validação.
 
 ```
 flowchart TB
@@ -336,7 +348,7 @@ flowchart TB
 
 Descreve a infraestrutura física/lógica em que o sistema será executado.
 
-UML · Implantação — Mermaid
+**P1 — proposta não implantada:** o bloco Mermaid abaixo foi preservado como sugestão inicial. Consulte a [implantação conceitual da P2](./docs/UML/implantacao.puml); nenhum ambiente ou tecnologia foi confirmado.
 
 ```
 flowchart TB
