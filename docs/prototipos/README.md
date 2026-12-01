@@ -32,13 +32,15 @@ No protótipo, a navegação lateral dá acesso a T02–T10. A tela T01 é acess
 1. **Questão e gabarito:** selecionar uma alternativa e enviar; a explicação aparece somente depois do envio. É possível marcar/desmarcar e filtrar questões favoritas.
 2. **Simulado:** escolher uma duração demonstrativa (1, 5 ou 15 minutos), iniciar o cronômetro, responder, avançar/retornar e encerrar; o resultado usa somente as respostas preenchidas.
 3. **Tentativas repetidas:** cada simulado encerrado gera uma linha própria no histórico local do dashboard.
-4. **Fórum:** enviar comentário ou resposta, observar o estado pendente e, em T07, aprovar ou rejeitar localmente.
+4. **Fórum:** enviar comentário ou resposta, observar o estado pendente e, em T07, aprovar ou rejeitar localmente. O administrador também pode apagar uma discussão publicada.
 5. **Gestão de questões:** adicionar, editar, inativar/ativar ou remover questão fictícia; a questão inicial deixa de aparecer na busca quando inativada.
 6. **Acesso e notificações:** formulários exibem confirmações demonstrativas sem autenticar ou enviar e-mail/push.
 
 ## Identidade visual
 
 O P1 não define identidade visual além do nome ENADE+. Para tornar as telas consistentes, este protótipo propõe uma paleta azul e verde, tipografia de sistema, cartões simples, rótulos textuais e adaptação a celular. Trata-se de uma proposta para validação, não de uma identidade visual previamente aprovada.
+
+O logotipo da Universidade de Fortaleza exibido junto ao nome ENADE+ foi obtido do site oficial da [Unifor](https://unifor.br/o/unifor-theme/images/unifor-logo-vertical-negative.svg).
 
 ## Execução e validação
 

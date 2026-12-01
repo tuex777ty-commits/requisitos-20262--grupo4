@@ -42,12 +42,19 @@
   ];
 
   const state = {
+    currentProfile: "student",
     answerSent: false,
     currentQuestionId: null,
     favorites: new Set(),
     showFavoritesOnly: false,
     pending: [],
-    approved: [],
+    approved: [
+      {
+        id: "sample-discussion",
+        text: "Uma revisão com as partes interessadas ajuda a confirmar se o requisito foi entendido da mesma forma.",
+        kind: "comment",
+      },
+    ],
     attemptHistory: [],
     adminQuestions: [
       {
@@ -79,7 +86,44 @@
     },
   };
 
+  function canViewScreen(name) {
+    if (name === "moderation" || name === "admin") {
+      return state.currentProfile === "admin";
+    }
+    if (name === "report") {
+      return state.currentProfile === "coordinator";
+    }
+    return true;
+  }
+
+  function applyProfile(profile) {
+    state.currentProfile = profile;
+    const label = profiles[profile];
+
+    document.querySelector(".avatar-button").textContent = label.charAt(0);
+    document.querySelector(".avatar-button").setAttribute("aria-label", `Perfil demonstrativo: ${label}`);
+
+    let visibleManagementTools = false;
+    navButtons.forEach((button) => {
+      const requiredRole = button.dataset.role;
+      const visible = !requiredRole || canViewScreen(button.dataset.screen);
+      button.hidden = !visible;
+      visibleManagementTools ||= visible && Boolean(requiredRole);
+    });
+
+    document.getElementById("management-navigation").hidden = !visibleManagementTools;
+    renderForumDiscussions();
+
+    if (!canViewScreen(document.querySelector(".screen:not([hidden])")?.id.replace("screen-", "") || "dashboard")) {
+      showScreen("dashboard");
+    }
+  }
+
   function showScreen(name) {
+    if (!canViewScreen(name)) {
+      showScreen("dashboard");
+      return;
+    }
     const target = document.getElementById(`screen-${name}`);
     if (!target) return;
     screens.forEach((screen) => {
@@ -190,9 +234,7 @@
   });
 
   document.getElementById("profile-select").addEventListener("change", (event) => {
-    const label = profiles[event.target.value];
-    document.querySelector(".avatar-button").textContent = label.charAt(0);
-    document.querySelector(".avatar-button").setAttribute("aria-label", `Perfil demonstrativo: ${label}`);
+    applyProfile(event.target.value);
   });
 
   document.getElementById("question-filter").addEventListener("submit", (event) => {
@@ -422,6 +464,20 @@
     const [item] = state.pending.splice(itemIndex, 1);
     if (approved) {
       state.approved.push(item);
+      renderForumDiscussions();
+    }
+    document.getElementById("forum-status").textContent = approved
+      ? "Contribuição aprovada nesta demonstração."
+      : "Contribuição rejeitada nesta demonstração; não foi publicada.";
+    renderModeration();
+  }
+
+  function renderForumDiscussions() {
+    const list = document.getElementById("forum-published");
+    if (!list) return;
+    list.replaceChildren();
+
+    state.approved.forEach((item) => {
       const post = makeElement("div", "discussion");
       post.append(makeElement("span", "discussion-avatar", "E"));
       const content = makeElement("div");
@@ -429,12 +485,28 @@
       content.append(makeElement("p", "", item.text));
       content.append(makeElement("small", "", `${item.kind === "reply" ? "Resposta" : "Comentário"} aprovado localmente`));
       post.append(content);
-      document.getElementById("forum-published").append(post);
-    }
-    document.getElementById("forum-status").textContent = approved
-      ? "Contribuição aprovada nesta demonstração."
-      : "Contribuição rejeitada nesta demonstração; não foi publicada.";
-    renderModeration();
+
+      if (state.currentProfile === "admin") {
+        const remove = makeElement("button", "small-button reject", "Apagar");
+        remove.type = "button";
+        remove.setAttribute("aria-label", "Apagar discussão");
+        remove.addEventListener("click", () => deleteForumDiscussion(item.id));
+        post.append(remove);
+      }
+
+      list.append(post);
+    });
+
+    document.getElementById("forum-published-empty").hidden = state.approved.length > 0;
+  }
+
+  function deleteForumDiscussion(id) {
+    if (state.currentProfile !== "admin") return;
+    const itemIndex = state.approved.findIndex((item) => item.id === id);
+    if (itemIndex < 0) return;
+    state.approved.splice(itemIndex, 1);
+    renderForumDiscussions();
+    document.getElementById("forum-published-status").textContent = "Discussão apagada nesta demonstração.";
   }
 
   const adminForm = document.getElementById("admin-question-form");
@@ -587,6 +659,7 @@
     document.getElementById("access-status").textContent = "Fluxo demonstrado localmente. Nenhuma autenticação, cadastro ou mensagem foi realizada.";
   });
 
+  applyProfile(document.getElementById("profile-select").value);
   renderModeration();
   renderAdminQuestions();
   applyQuestionFilters();

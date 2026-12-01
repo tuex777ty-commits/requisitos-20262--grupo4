@@ -58,16 +58,11 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   text-decoration: none;
 }
 
-.brand-mark {
-  display: grid;
+.brand-logo {
+  display: block;
   width: 42px;
-  height: 42px;
-  place-items: center;
-  border-radius: 13px;
-  background: #d3eee3;
-  color: var(--navy-deep);
-  font-weight: 850;
-  letter-spacing: -1px;
+  height: 46px;
+  object-fit: contain;
 }
 
 .brand strong, .brand small, .sidebar-note strong, .sidebar-note small { display: block; }
@@ -278,7 +273,7 @@ textarea { min-height: 78px; resize: vertical; }
 @media (max-width: 700px) {
   .sidebar { position: sticky; inset: 0 0 auto; width: 100%; height: auto; padding: 10px 13px 8px; }
   .brand { margin: 0 4px 9px; }
-  .brand-mark { width: 34px; height: 34px; border-radius: 10px; }
+  .brand-logo { width: 34px; height: 38px; }
   .brand strong { font-size: 15px; }
   .brand small { font-size: 10px; }
   .nav-caption, .sidebar-note { display: none; }

@@ -14,6 +14,7 @@ O conteúdo original do P1 foi preservado. Os artefatos atuais da P2 estão orga
 - [Matriz de rastreabilidade](./docs/matriz-rastreabilidade.md), relacionando requisitos, casos de uso, diagramas e telas.
 - [Wireframes de baixa fidelidade](./docs/prototipos/wireframes.md) e [protótipo navegável](./docs/prototipos/README.md); abra [`index.html`](./docs/prototipos/index.html) em um navegador moderno.
 - [Capturas do protótipo](./docs/prototipos/prints/README.md): espaço reservado; nenhuma imagem foi fabricada.
+- [Pitch de apresentação](./pitch.html) e [versão em PDF](./pitch.pdf).
 
 O protótipo é exclusivamente demonstrativo: não possui backend, não envia dados e utiliza conteúdo fictício. As tecnologias do P1 continuam sendo sugestões, não decisões de implementação. Os pontos ainda sem confirmação estão registrados no SRS.
 

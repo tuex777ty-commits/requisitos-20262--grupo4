@@ -13,7 +13,7 @@
   <div class="app-shell">
     <aside class="sidebar" aria-label="Navegação principal">
       <a class="brand" href="#inicio" data-screen="dashboard" aria-label="ENADE+ início">
-        <span class="brand-mark" aria-hidden="true">E+</span>
+        <img class="brand-logo" src="assets/unifor-logo.svg" alt="Logotipo da Universidade de Fortaleza">
         <span><strong>ENADE+</strong><small>Preparação com propósito</small></span>
       </a>
       <p class="nav-caption">AMBIENTE DE ESTUDO</p>
@@ -24,12 +24,14 @@
         <button class="nav-link" type="button" data-screen="forum"><span aria-hidden="true">◎</span> Fórum</button>
         <button class="nav-link" type="button" data-screen="notifications"><span aria-hidden="true">♧</span> Notificações</button>
       </nav>
-      <p class="nav-caption">GESTÃO E ACOMPANHAMENTO</p>
-      <nav class="main-nav">
-        <button class="nav-link" type="button" data-screen="moderation"><span aria-hidden="true">◉</span> Moderação</button>
-        <button class="nav-link" type="button" data-screen="admin"><span aria-hidden="true">▧</span> Questões — gestão</button>
-        <button class="nav-link" type="button" data-screen="report"><span aria-hidden="true">▥</span> Relatório do curso</button>
-      </nav>
+      <div id="management-navigation">
+        <p class="nav-caption">GESTÃO E ACOMPANHAMENTO</p>
+        <nav class="main-nav">
+          <button class="nav-link" type="button" data-screen="moderation" data-role="admin"><span aria-hidden="true">◉</span> Moderação</button>
+          <button class="nav-link" type="button" data-screen="admin" data-role="admin"><span aria-hidden="true">▧</span> Questões — gestão</button>
+          <button class="nav-link" type="button" data-screen="report" data-role="coordinator"><span aria-hidden="true">▥</span> Relatório do curso</button>
+        </nav>
+      </div>
       <div class="sidebar-note">
         <span class="status-dot" aria-hidden="true"></span>
         <span><strong>Protótipo local</strong><small>Sem conta ou servidor</small></span>
@@ -173,9 +175,9 @@
         <article class="panel forum-context"><span class="subtle-tag">Questão ilustrativa</span><h3>Como validar requisitos antes do desenvolvimento?</h3><p class="muted">Discussão de exemplo associada a uma questão do protótipo.</p></article>
         <article class="panel">
           <div class="panel-heading"><h3>Discussão publicada</h3><span class="subtle-tag">Conteúdo demonstrativo</span></div>
-          <div id="forum-published" class="discussion-list">
-            <div class="discussion"><span class="discussion-avatar">A</span><div><strong>Estudante de exemplo</strong><p>Uma revisão com as partes interessadas ajuda a confirmar se o requisito foi entendido da mesma forma.</p><small>Comentário fictício</small></div></div>
-          </div>
+          <div id="forum-published" class="discussion-list"></div>
+          <p id="forum-published-empty" class="empty-state" hidden>Nenhuma discussão publicada.</p>
+          <p id="forum-published-status" class="form-message" role="status"></p>
         </article>
         <article class="panel">
           <h3>Compartilhe uma contribuição</h3>
