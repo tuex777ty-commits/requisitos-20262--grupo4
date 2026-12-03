@@ -4,7 +4,7 @@
   const navButtons = Array.from(document.querySelectorAll(".nav-link"));
   const profiles = {
     student: "Estudante",
-    admin: "Administrador",
+    professor: "Professor",
     coordinator: "Coordenação",
   };
 
@@ -71,6 +71,7 @@
         year: "2025",
         course: "Formação Geral",
         component: "Formação geral",
+        tags: ["Conhecimentos gerais"],
         active: true,
         sample: true,
       },
@@ -88,7 +89,7 @@
 
   function canViewScreen(name) {
     if (name === "moderation" || name === "admin") {
-      return state.currentProfile === "admin";
+      return state.currentProfile === "professor";
     }
     if (name === "report") {
       return state.currentProfile === "coordinator";
@@ -157,6 +158,11 @@
       const metadata = makeElement("div", "question-card-top");
       metadata.append(makeElement("span", "subtle-tag", question.component));
       metadata.append(makeElement("span", "muted", `${question.year} · questão ilustrativa`));
+      if (question.tags.length > 0) {
+        const tags = makeElement("div", "question-tags");
+        question.tags.forEach((tag) => tags.append(makeElement("span", "question-tag", tag)));
+        metadata.append(tags);
+      }
       const heading = makeElement("h3", "", question.prompt);
       const description = makeElement("p", "muted", "Conteúdo fictício para demonstração; não é uma questão oficial.");
       const open = makeElement("button", "text-button", "Abrir questão →");
@@ -194,6 +200,9 @@
     state.answerSent = false;
     document.getElementById("detail-prompt").textContent = question.prompt;
     document.getElementById("detail-component").textContent = question.component;
+    const detailTags = document.getElementById("detail-tags");
+    detailTags.replaceChildren(...question.tags.map((tag) => makeElement("span", "question-tag", tag)));
+    detailTags.hidden = question.tags.length === 0;
     document.getElementById("detail-description").textContent = "Selecione uma alternativa. O gabarito só aparece após o envio.";
     document.getElementById("answer-form").reset();
     document.getElementById("answer-message").textContent = "";
@@ -486,7 +495,7 @@
       content.append(makeElement("small", "", `${item.kind === "reply" ? "Resposta" : "Comentário"} aprovado localmente`));
       post.append(content);
 
-      if (state.currentProfile === "admin") {
+      if (state.currentProfile === "professor") {
         const remove = makeElement("button", "small-button reject", "Apagar");
         remove.type = "button";
         remove.setAttribute("aria-label", "Apagar discussão");
@@ -501,7 +510,7 @@
   }
 
   function deleteForumDiscussion(id) {
-    if (state.currentProfile !== "admin") return;
+    if (state.currentProfile !== "professor") return;
     const itemIndex = state.approved.findIndex((item) => item.id === id);
     if (itemIndex < 0) return;
     state.approved.splice(itemIndex, 1);
@@ -518,6 +527,11 @@
       const content = makeElement("div");
       content.append(makeElement("h4", "", question.prompt));
       content.append(makeElement("p", "", `${question.active ? "Ativa" : "Inativa"} · ${question.options.length} alternativas · Gabarito demonstrativo: ${String.fromCharCode(65 + question.correctIndex)}${question.sample ? " · questão inicial fictícia" : ""}`));
+      if (question.tags.length > 0) {
+        const tags = makeElement("div", "question-tags");
+        question.tags.forEach((tag) => tags.append(makeElement("span", "question-tag", tag)));
+        content.append(tags);
+      }
       const actions = makeElement("div", "stack-actions");
       const edit = makeElement("button", "small-button", "Editar");
       edit.type = "button";
@@ -554,6 +568,7 @@
     document.getElementById("admin-question-options").value = question.options.join("\n");
     document.getElementById("admin-question-answer").value = String.fromCharCode(65 + question.correctIndex);
     document.getElementById("admin-question-comment").value = question.explanations.join("\n");
+    document.getElementById("admin-question-tags").value = question.tags.join(", ");
     document.getElementById("admin-form-title").textContent = "Editar questão demonstrativa";
     document.getElementById("admin-save").textContent = "Salvar alterações locais";
     document.getElementById("admin-cancel").hidden = false;
@@ -574,6 +589,16 @@
   adminForm.addEventListener("submit", (event) => {
     event.preventDefault();
     const prompt = document.getElementById("admin-question-title").value.trim();
+    const tags = [];
+    const seenTags = new Set();
+    document.getElementById("admin-question-tags").value.split(",").forEach((value) => {
+      const tag = value.trim().slice(0, 40);
+      const normalizedTag = tag.toLocaleLowerCase();
+      if (tag && !seenTags.has(normalizedTag)) {
+        tags.push(tag);
+        seenTags.add(normalizedTag);
+      }
+    });
     const options = document.getElementById("admin-question-options").value.split(/\r?\n/).map((option) => option.trim()).filter(Boolean);
     const correctIndex = document.getElementById("admin-question-answer").value.charCodeAt(0) - 65;
     const explanations = document.getElementById("admin-question-comment").value.split(/\r?\n/).map((comment) => comment.trim());
@@ -584,7 +609,7 @@
     let status;
     if (state.editingQuestionId !== null) {
       const question = state.adminQuestions.find((item) => item.id === state.editingQuestionId);
-      if (question) Object.assign(question, { prompt, options, explanations, correctIndex });
+      if (question) Object.assign(question, { prompt, tags, options, explanations, correctIndex });
       status = "Questão atualizada somente na sessão local.";
     } else {
       state.adminQuestions.push({
@@ -596,6 +621,7 @@
         year: "2025",
         course: "Formação Geral",
         component: "Formação geral",
+        tags,
         active: true,
         sample: false,
       });

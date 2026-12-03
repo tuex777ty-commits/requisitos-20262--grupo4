@@ -32,8 +32,8 @@ No protótipo, a navegação lateral dá acesso a T02–T10. A tela T01 é acess
 1. **Questão e gabarito:** selecionar uma alternativa e enviar; a explicação aparece somente depois do envio. É possível marcar/desmarcar e filtrar questões favoritas.
 2. **Simulado:** escolher uma duração demonstrativa (1, 5 ou 15 minutos), iniciar o cronômetro, responder, avançar/retornar e encerrar; o resultado usa somente as respostas preenchidas.
 3. **Tentativas repetidas:** cada simulado encerrado gera uma linha própria no histórico local do dashboard.
-4. **Fórum:** enviar comentário ou resposta, observar o estado pendente e, em T07, aprovar ou rejeitar localmente. O administrador também pode apagar uma discussão publicada.
-5. **Gestão de questões:** adicionar, editar, inativar/ativar ou remover questão fictícia; a questão inicial deixa de aparecer na busca quando inativada.
+4. **Fórum:** enviar comentário ou resposta, observar o estado pendente e, no perfil Professor, aprovar ou rejeitar localmente. O professor também pode apagar uma discussão publicada.
+5. **Gestão de questões:** no perfil Professor, adicionar, editar, inativar/ativar ou remover questão fictícia e associar tags separadas por vírgula; a questão inicial deixa de aparecer na busca quando inativada.
 6. **Acesso e notificações:** formulários exibem confirmações demonstrativas sem autenticar ou enviar e-mail/push.
 
 ## Identidade visual

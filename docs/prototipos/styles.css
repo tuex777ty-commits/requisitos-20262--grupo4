@@ -182,6 +182,9 @@ textarea { min-height: 78px; resize: vertical; }
 .list-heading h3 { margin: 0; font-size: 15px; }
 .question-card { margin-bottom: 13px; padding: 18px; border: 1px solid var(--line); border-radius: 11px; background: #fff; }
 .question-card-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 13px; }
+.question-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 7px; }
+.question-tag { display: inline-flex; padding: 3px 8px; border: 1px solid #d5e7df; border-radius: 99px; background: #f0f7f3; color: #356a57; font-size: 11px; font-weight: 650; }
+.question-detail > .question-tags { margin: -4px 0 10px; }
 .question-card h3 { max-width: 760px; margin-bottom: 7px; font-size: 17px; }
 .question-card p { margin: 0 0 13px; font-size: 12px; }
 .empty-state { padding: 27px; border: 1px dashed #cbd6e1; border-radius: 10px; color: var(--muted); text-align: center; }

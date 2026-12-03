@@ -27,8 +27,8 @@
       <div id="management-navigation">
         <p class="nav-caption">GESTÃO E ACOMPANHAMENTO</p>
         <nav class="main-nav">
-          <button class="nav-link" type="button" data-screen="moderation" data-role="admin"><span aria-hidden="true">◉</span> Moderação</button>
-          <button class="nav-link" type="button" data-screen="admin" data-role="admin"><span aria-hidden="true">▧</span> Questões — gestão</button>
+          <button class="nav-link" type="button" data-screen="moderation" data-role="professor"><span aria-hidden="true">◉</span> Moderação</button>
+          <button class="nav-link" type="button" data-screen="admin" data-role="professor"><span aria-hidden="true">▧</span> Gestão de questões</button>
           <button class="nav-link" type="button" data-screen="report" data-role="coordinator"><span aria-hidden="true">▥</span> Relatório do curso</button>
         </nav>
       </div>
@@ -49,7 +49,7 @@
           <label class="profile-select">Visualizar como
             <select id="profile-select" aria-label="Selecionar perfil demonstrativo">
               <option value="student">Estudante</option>
-              <option value="admin">Administrador</option>
+              <option value="professor">Professor</option>
               <option value="coordinator">Coordenação</option>
             </select>
           </label>
@@ -130,6 +130,7 @@
         <button class="back-button" type="button" data-screen="questions"><span aria-hidden="true">←</span> Voltar às questões</button>
         <article class="panel question-detail">
           <div class="question-card-top"><span class="subtle-tag" id="detail-component">Formação geral</span><span class="muted">Questão ilustrativa · não oficial</span></div>
+          <div class="question-tags" id="detail-tags" hidden></div>
           <h2 id="detail-prompt"></h2>
           <p class="muted" id="detail-description">Selecione uma alternativa.</p>
           <form id="answer-form">
@@ -186,24 +187,25 @@
       </section>
 
       <section class="screen" id="screen-moderation" data-title="Moderação do fórum" hidden>
-        <div class="section-intro"><div><p class="eyebrow">CONTEÚDO PENDENTE</p><h2>Fila de moderação</h2><p class="muted">Apenas uma demonstração local. A ação não publica nada fora desta página.</p></div><span class="subtle-tag"><span id="pending-count">0</span> pendentes</span></div>
+        <div class="section-intro"><div><p class="eyebrow">CONTEÚDO PENDENTE</p><h2>Fila de moderação</h2><p class="muted">Área do professor. A demonstração é local e não publica nada fora desta página.</p></div><span class="subtle-tag"><span id="pending-count">0</span> pendentes</span></div>
         <div id="moderation-list" class="stack-list"></div>
         <p id="moderation-empty" class="empty-state">Nenhum conteúdo pendente. Envie uma contribuição pelo Fórum para testar este fluxo.</p>
       </section>
 
-      <section class="screen" id="screen-admin" data-title="Gestão de questões" hidden>
-        <div class="section-intro"><div><p class="eyebrow">ADMINISTRAÇÃO DO CONTEÚDO</p><h2>Banco de questões</h2><p class="muted">Cadastro e estado das questões são mantidos apenas na memória desta sessão.</p></div></div>
+      <section class="screen" id="screen-admin" data-title="Questões do professor" hidden>
+        <div class="section-intro"><div><p class="eyebrow">ÁREA DO PROFESSOR</p><h2>Banco de questões</h2><p class="muted">Cadastre questões e organize os temas com tags. Os dados ficam apenas na memória desta sessão.</p></div></div>
         <article class="panel">
           <h3 id="admin-form-title">Cadastrar questão de exemplo</h3>
           <form id="admin-question-form" class="admin-form">
             <label for="admin-question-title">Enunciado</label><textarea id="admin-question-title" rows="3" required maxlength="250" placeholder="Escreva um enunciado fictício"></textarea>
+            <label for="admin-question-tags">Tags (separadas por vírgula)</label><input id="admin-question-tags" type="text" maxlength="160" placeholder="Ex.: conhecimentos gerais, ética, cidadania"><small class="muted">Use tags para identificar os temas da questão.</small>
             <label for="admin-question-options">Alternativas (uma por linha)</label><textarea id="admin-question-options" rows="4" required placeholder="Alternativa A&#10;Alternativa B&#10;Alternativa C"></textarea>
             <label for="admin-question-answer">Gabarito (A, B, C ou D)</label><select id="admin-question-answer"><option value="B">B</option><option value="A">A</option><option value="C">C</option><option value="D">D</option></select>
             <label for="admin-question-comment">Comentários por alternativa (um por linha, na mesma ordem)</label><textarea id="admin-question-comment" rows="4" required placeholder="Explique a alternativa A&#10;Explique a alternativa B&#10;Explique a alternativa C"></textarea>
             <div class="form-actions"><button class="button button-primary" id="admin-save" type="submit">Adicionar à lista local</button><button class="button button-quiet" id="admin-cancel" type="button" hidden>Cancelar edição</button></div><p id="admin-status" class="form-message" role="status"></p>
           </form>
         </article>
-        <article class="panel"><div class="panel-heading"><h3>Questões administradas</h3><span class="subtle-tag">Dados fictícios</span></div><div id="admin-question-list" class="stack-list"></div></article>
+        <article class="panel"><div class="panel-heading"><h3>Questões cadastradas pelo professor</h3><span class="subtle-tag">Dados fictícios</span></div><div id="admin-question-list" class="stack-list"></div></article>
       </section>
 
       <section class="screen" id="screen-report" data-title="Relatório agregado" hidden>
