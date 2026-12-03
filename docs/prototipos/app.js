@@ -568,7 +568,9 @@
     document.getElementById("admin-question-options").value = question.options.join("\n");
     document.getElementById("admin-question-answer").value = String.fromCharCode(65 + question.correctIndex);
     document.getElementById("admin-question-comment").value = question.explanations.join("\n");
-    document.getElementById("admin-question-tags").value = question.tags.join(", ");
+    document.querySelectorAll('input[name="question-tags"]').forEach((checkbox) => {
+      checkbox.checked = question.tags.includes(checkbox.value);
+    });
     document.getElementById("admin-form-title").textContent = "Editar questão demonstrativa";
     document.getElementById("admin-save").textContent = "Salvar alterações locais";
     document.getElementById("admin-cancel").hidden = false;
@@ -589,16 +591,7 @@
   adminForm.addEventListener("submit", (event) => {
     event.preventDefault();
     const prompt = document.getElementById("admin-question-title").value.trim();
-    const tags = [];
-    const seenTags = new Set();
-    document.getElementById("admin-question-tags").value.split(",").forEach((value) => {
-      const tag = value.trim().slice(0, 40);
-      const normalizedTag = tag.toLocaleLowerCase();
-      if (tag && !seenTags.has(normalizedTag)) {
-        tags.push(tag);
-        seenTags.add(normalizedTag);
-      }
-    });
+    const tags = Array.from(document.querySelectorAll('input[name="question-tags"]:checked'), (checkbox) => checkbox.value);
     const options = document.getElementById("admin-question-options").value.split(/\r?\n/).map((option) => option.trim()).filter(Boolean);
     const correctIndex = document.getElementById("admin-question-answer").value.charCodeAt(0) - 65;
     const explanations = document.getElementById("admin-question-comment").value.split(/\r?\n/).map((comment) => comment.trim());

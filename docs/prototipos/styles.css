@@ -241,6 +241,10 @@ textarea { min-height: 78px; resize: vertical; }
 .small-button.reject { border-color: #f0d7d4; background: #fff5f4; color: #954a43; }
 .admin-form { display: grid; gap: 9px; margin-top: 14px; }
 .admin-form .form-actions { margin-top: 3px; }
+.tag-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; margin: 0; padding: 12px; border: 1px solid var(--line); border-radius: 8px; }
+.tag-options legend { padding: 0 5px; color: #43566b; font-size: 12px; font-weight: 750; }
+.tag-options .check-row { cursor: pointer; }
+.tag-options input { flex: 0 0 16px; }
 .inactive-item { opacity: .7; }
 .notification-item { display: flex; align-items: flex-start; gap: 12px; padding: 14px 0; border-top: 1px solid var(--line); }
 .notification-icon { display: grid; width: 36px; height: 36px; flex: 0 0 36px; place-items: center; border-radius: 10px; background: var(--blue-soft); color: var(--blue); }
